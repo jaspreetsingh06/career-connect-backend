@@ -2,6 +2,7 @@ import express from 'express'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import User from '../models/User.js'
+import authMiddleware from '../middleware/aurthMiddleware.js'
 
 
 
@@ -56,13 +57,16 @@ router.post('/login', async (req, res) => {
         res.status(200).json({
             message: 'Login successful',
             token,
-            user : {id: user._id, name: user.name, email: user.email}
+            user : {id: user._id, name: user.name, email: user.emailg }
         })
     }catch (err){
         res.status(500).json({message: err.message})
     }
 })
 
+router.get('/me', authMiddleware, (req, res) => {
+    res.json(req.user)
+})
 
 export default router
 
