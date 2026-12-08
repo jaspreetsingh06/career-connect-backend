@@ -2,7 +2,7 @@ import express from 'express'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import User from '../models/User.js'
-import authMiddleware from '../middleware/aurthMiddleware.js'
+import authMiddleware from '../middleware/authMiddleware.js'
 
 
 
@@ -57,7 +57,7 @@ router.post('/login', async (req, res) => {
         res.status(200).json({
             message: 'Login successful',
             token,
-            user : {id: user._id, name: user.name, email: user.emailg }
+            user : {id: user._id, name: user.name, email: user.emaild }
         })
     }catch (err){
         res.status(500).json({message: err.message})
